@@ -5,15 +5,15 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oZCDfdLsv0x7kh1mUtCo5GHOzzkElkkpN7FjlPG/3xM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de café: V60, AeroPress y prensa francesa</title>
+<title>Gota · Calculadora de café: V60, AeroPress y prensa francesa</title>
 <meta name="description" content="Calculadora de café para V60, AeroPress y prensa francesa: pon los gramos y te da agua, temperatura, pasos y tiempos.">
-<meta name="theme-color" content="#140B08">
+<meta name="theme-color" content="#0E0B09">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://calculadora-cafe.github.io/">
-<meta property="og:title" content="Calculadora de café">
+<meta property="og:title" content="Gota · Calculadora de café">
 <meta property="og:description" content="Pon los gramos de café y te da agua, temperatura, pasos y tiempos para V60, AeroPress y prensa francesa.">
 <meta property="og:image" content="https://calculadora-cafe.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -22,37 +22,37 @@
 <meta name="twitter:image" content="https://calculadora-cafe.github.io/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;600&family=Inter+Tight:wght@300;400;500&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;600&family=Inter+Tight:wght@300;400;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tranquila y de instrumento, como un panel de laboratorio de café con poco ruido y mucho aire.
    IDEA: reglas deslizantes para elegir café y ratio, un cielo granulado de atardecer con el resultado y un panel de datos.
    PICTURE: sin dibujo; números que ruedan por dígitos, ticks que se agrandan bajo el indicador y un degradado con grano.
-   COLOUR and TYPE: página #ebebeb con tarjetas blancas y grises, degradado lavanda a cereza, lima solo para lo activo; Inter Tight, Space Mono y Doto.
+   COLOUR and TYPE: página #ebebeb con tarjetas blancas y grises, degradado lavanda a cereza, lima solo para lo activo; Inter Tight, JetBrains Mono y Doto.
    LAYOUT: una columna de 880px; tarjetas café y ratio lado a lado, hero a ancho completo y datos junto al temporizador; bajo 640px todo se apila. */
-:root{color-scheme:light dark;--bg:light-dark(#ebebeb,#121212);--ink:light-dark(#161616,#eee)}
+:root{color-scheme:light dark;--bg:light-dark(#EFE9E1,#0E0B09);--ink:light-dark(#0E0B09,#EFE9E1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 :root{
-  --muted:light-dark(#6b6b6b,#9a9a9a);
-  --datos:light-dark(#f4f4f4,#1a1a1a);
-  --grey:light-dark(#8a8a8a,#9a9a9a);
-  --panel:light-dark(#f4f4f4,#1c1c1c);
-  --card:light-dark(#fff,#232323);
-  --pill:light-dark(#e3e3e3,#333);
-  --line:light-dark(#dcdcdc,#383838);
-  --edge:light-dark(#8d8d8d,#7a7a7a);
-  --knob:light-dark(#3a3a3a,#5c5c5c);
-  --lime:#e2f04a;
+  --muted:light-dark(#6B625A,#9A9189);
+  --datos:light-dark(#F6F1EA,#16110E);
+  --grey:light-dark(#6B625A,#9A9189);
+  --panel:light-dark(#F6F1EA,#191310);
+  --card:light-dark(#FFFDFA,#211A16);
+  --pill:light-dark(#E4DDD3,#2E2520);
+  --line:light-dark(#DDD4C8,#3A2F28);
+  --edge:light-dark(#8C847C,#7A7068);
+  --knob:light-dark(#3A2E26,#5A4A40);
+  --lime:#E0662B;
   --focus:light-dark(#0b57d0,#8ab4ff);
-  --hero-ink:light-dark(#161616,#fff);
-  --g1:light-dark(#9aa4d8,#59608f);--g2:light-dark(#f2b98a,#b27650);--g3:light-dark(#f0702a,#c05a1e);--g4:light-dark(#c8321f,#8f2314);
+  --hero-ink:light-dark(#0E0B09,#fff);
+  --g1:light-dark(#EADBC8,#2A1E17);--g2:light-dark(#E9A672,#7A4426);--g3:light-dark(#E0662B,#C8501E);--g4:light-dark(#C8501E,#6E2810);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --sans:'Inter Tight',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;--dot:Doto,'Space Mono',ui-monospace,monospace;
+  --sans:'Inter Tight',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--dot:Doto,'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;min-width:0} body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip}
 .wrap{max-width:880px;margin:0 auto;padding:28px 16px 56px}
 h1,h2{margin:0;font-weight:300;line-height:1.12}
 h1{font-size:clamp(30px,7vw,44px);letter-spacing:-.01em}
-.brand{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--ink);text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.03em}.brand-mark{width:auto;height:30px;flex-shrink:0}.brand:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
+.brand{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--ink);text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.03em}.brand span{font:800 22px/1 var(--sans);letter-spacing:-.055em}.brand-mark{width:auto;height:30px;flex-shrink:0}.brand:focus-visible{outline:2px solid var(--focus);outline-offset:4px;border-radius:4px}
 h2{font-size:clamp(20px,4vw,24px);font-weight:400}
 .mono{font:400 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0;color:var(--muted)}
 .sm{font-size:13px;line-height:1.45;margin:0}
@@ -95,7 +95,7 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .valor{display:flex;align-items:baseline;font:300 54px/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
 .prefijo{margin-right:.04em}
 .unidad{font-size:22px;color:var(--grey);margin-left:6px;font-weight:400}
-.pill2{background:var(--lime);color:#161616;border-radius:999px;padding:2px 10px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pill2{background:var(--lime);color:#0E0B09;border-radius:999px;padding:2px 10px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .usarrec{display:block;min-height:44px;margin:4px 0 -10px;padding:0;background:transparent;box-shadow:none;border-radius:8px;font-size:13px;font-weight:400;color:var(--grey);text-decoration:underline;text-underline-offset:3px}
 .rueda{display:flex;align-items:baseline}
 .ncol{display:block;width:1ch;height:1.1em;overflow:hidden;overflow:clip;text-align:center;flex:none}
@@ -109,10 +109,10 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .regla:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .regla canvas{display:block;width:100%;height:72px;touch-action:pan-y}
 /* hero */
-.hero{position:relative;isolation:isolate;contain:paint;margin-top:16px;border-radius:28px;overflow:hidden;color:var(--hero-ink);padding:clamp(20px,4vw,32px);background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 36%,var(--g3) 68%,var(--g4) 100%)}
-.hero::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.35;mix-blend-mode:overlay;pointer-events:none;transform:translateZ(0)}
+.hero{position:relative;isolation:isolate;contain:paint;margin-top:16px;border-radius:28px;overflow:hidden;clip-path:inset(0 round 28px);color:var(--hero-ink);padding:clamp(20px,4vw,32px);background:linear-gradient(180deg,var(--g1) 0%,var(--g2) 36%,var(--g3) 68%,var(--g4) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.35;mix-blend-mode:overlay;pointer-events:none;transform:translateZ(0);border-radius:inherit;clip-path:inset(0 round 28px)}
 .hero>*{position:relative;z-index:1}
-.hpill{display:inline-block;max-width:100%;margin:0;background:var(--lime);color:#161616;border-radius:999px;padding:5px 14px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.hpill{display:inline-block;max-width:100%;margin:0;background:var(--lime);color:#0E0B09;border-radius:999px;padding:5px 14px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .hero .sub{margin:10px 0 0}
 .hero .mono{color:inherit;opacity:.8}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 32px;align-items:center;margin-top:22px}
@@ -143,7 +143,7 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .pl .mono{color:var(--ink)}
 .nm{font-weight:500}
 .pl small{flex-basis:100%;color:var(--muted);font-size:13px;line-height:1.4}
-.pill{display:none;align-self:center;background:var(--lime);color:#161616;border-radius:999px;padding:2px 10px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.pill{display:none;align-self:center;background:var(--lime);color:#0E0B09;border-radius:999px;padding:2px 10px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .pour.on .pill{display:inline-block}
 .pr{display:flex;flex-direction:column;align-items:flex-end;text-align:right;white-space:nowrap}
 .pg{font:300 clamp(28px,7vw,36px)/1 var(--sans);font-variant-numeric:tabular-nums}
@@ -157,7 +157,7 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .timer{background:var(--card);border-radius:28px;padding:24px}
 .timer.run{box-shadow:0 0 0 2px var(--lime)}
 .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.tpill{margin:0;background:var(--lime);color:#161616;border-radius:999px;padding:3px 12px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.tpill{margin:0;background:var(--lime);color:#0E0B09;border-radius:999px;padding:3px 12px;font:400 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em}
 .trow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px}
 .clock{margin:0;font:600 clamp(48px,11vw,64px)/1 var(--dot);white-space:nowrap}
 .clock.pc{font-size:clamp(24px,6vw,32px)}
@@ -174,11 +174,11 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .d.on{background:var(--ink)}.d.cur{background:var(--card);box-shadow:0 0 0 2px var(--ink)}
 .txtin{display:block;width:100%;margin-top:18px;min-height:56px;padding:8px 0;border:0;border-bottom:1px solid var(--edge);border-radius:0;background:transparent;font:300 clamp(24px,6vw,32px)/1.2 var(--sans)}
 .rec{display:inline-block;margin:14px 0 0;padding:4px 14px;border-radius:999px;font-size:13px;background:var(--pill)}
-.rec.ok{background:var(--lime);color:#161616}
+.rec.ok{background:var(--lime);color:#0E0B09}
 .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .opt{min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:15px;cursor:pointer}
-.opt[aria-pressed=true]{background:var(--lime);color:#161616;border-color:transparent}
-.beans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.opt.bean{border-radius:18px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.bean .pair{display:flex;justify-content:center}.bean .pair svg{width:36px;height:64px;margin:8px -2px 14px}.opt.bean[aria-pressed=true] .muted{color:#161616}.bean svg{width:52px;height:72px;display:block;margin:0 auto 6px}.bean .bb{fill:light-dark(#8a5a36,#a8754c)}.bean .bc{fill:none;stroke:light-dark(#3b2414,#2a170b);stroke-width:4;stroke-linecap:round}.bean p{margin:2px 0}.bean b{font-weight:500}
+.opt[aria-pressed=true]{background:var(--lime);color:#0E0B09;border-color:transparent}
+.beans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.opt.bean{border-radius:18px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:2px}.bean .pair{display:flex;justify-content:center}.bean .pair svg{width:36px;height:64px;margin:8px -2px 14px}.opt.bean[aria-pressed=true] .muted{color:#0E0B09}.bean svg{width:52px;height:72px;display:block;margin:0 auto 6px}.bean .bb{fill:light-dark(#8a5a36,#a8754c)}.bean .bc{fill:none;stroke:light-dark(#3b2414,#2a170b);stroke-width:4;stroke-linecap:round}.bean p{margin:2px 0}.bean b{font-weight:500}
 .gbox{margin:0 0 6px;padding:14px 16px;border-radius:18px;background:var(--panel)}.gbox .lbl{margin:0 0 6px}.gbox p{margin:6px 0 0}
 .nav{display:flex;gap:8px;margin-top:22px}
 .nav button{flex:1 1 0}
@@ -200,7 +200,7 @@ select{width:100%;min-height:48px;background:var(--panel);border:1px solid var(-
 .btrack{grid-column:1/-1;height:10px;border-radius:5px;background:var(--pill);overflow:hidden}
 .btrack span{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#f3e3a6,#a9c4f5)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{background:var(--lime);color:#161616;border-radius:999px;padding:5px 14px;font-size:15px}
+.chip{background:var(--lime);color:#0E0B09;border-radius:999px;padding:5px 14px;font-size:15px}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
 .mcard{background:var(--card);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
 .mcard h3{margin:0;font:500 16px/1.3 var(--sans)}
@@ -248,7 +248,7 @@ button.mopt:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 <div class="wrap">
   <header class="top">
     <div>
-      <a class="brand" href="./" aria-label="calculadora de café, inicio"><svg class="brand-mark" viewBox="-4 2 108 136" aria-hidden="true" fill="currentColor"><circle cx="49.8" cy="16.0" r="1.32"/><circle cx="45.2" cy="23.9" r="1.51"/><circle cx="54.4" cy="23.9" r="1.51"/><circle cx="40.6" cy="31.9" r="1.69"/><circle cx="49.8" cy="31.9" r="1.69"/><circle cx="59.0" cy="31.9" r="1.69"/><circle cx="36.0" cy="39.9" r="1.87"/><circle cx="45.2" cy="39.9" r="1.87"/><circle cx="54.4" cy="39.9" r="1.87"/><circle cx="63.6" cy="39.9" r="1.87"/><circle cx="31.4" cy="47.8" r="2.04"/><circle cx="40.6" cy="47.8" r="2.04"/><circle cx="49.8" cy="47.8" r="2.04"/><circle cx="59.0" cy="47.8" r="2.04"/><circle cx="68.2" cy="47.8" r="2.04"/><circle cx="26.8" cy="55.8" r="2.20"/><circle cx="36.0" cy="55.8" r="2.20"/><circle cx="45.2" cy="55.8" r="2.20"/><circle cx="54.4" cy="55.8" r="2.20"/><circle cx="63.6" cy="55.8" r="2.20"/><circle cx="72.8" cy="55.8" r="2.20"/><circle cx="22.2" cy="63.8" r="2.31"/><circle cx="31.4" cy="63.8" r="2.37"/><circle cx="40.6" cy="63.8" r="2.37"/><circle cx="49.8" cy="63.8" r="2.37"/><circle cx="59.0" cy="63.8" r="2.37"/><circle cx="68.2" cy="63.8" r="2.37"/><circle cx="77.4" cy="63.8" r="2.32"/><circle cx="17.6" cy="71.7" r="2.40"/><circle cx="26.8" cy="71.7" r="2.53"/><circle cx="36.0" cy="71.7" r="2.53"/><circle cx="45.2" cy="71.7" r="2.53"/><circle cx="54.4" cy="71.7" r="2.53"/><circle cx="63.6" cy="71.7" r="2.53"/><circle cx="72.8" cy="71.7" r="2.53"/><circle cx="82.0" cy="71.7" r="2.40"/><circle cx="22.2" cy="79.7" r="2.62"/><circle cx="31.4" cy="79.7" r="2.69"/><circle cx="40.6" cy="79.7" r="2.69"/><circle cx="49.8" cy="79.7" r="2.69"/><circle cx="59.0" cy="79.7" r="2.69"/><circle cx="68.2" cy="79.7" r="2.69"/><circle cx="77.4" cy="79.7" r="2.63"/><circle cx="86.6" cy="79.7" r="2.48"/><circle cx="17.6" cy="87.7" r="2.70"/><circle cx="26.8" cy="87.7" r="2.85"/><circle cx="36.0" cy="87.7" r="2.85"/><circle cx="45.2" cy="87.7" r="2.85"/><circle cx="54.4" cy="87.7" r="2.85"/><circle cx="63.6" cy="87.7" r="2.85"/><circle cx="72.8" cy="87.7" r="2.85"/><circle cx="82.0" cy="87.7" r="2.70"/><circle cx="13.0" cy="95.6" r="2.76"/><circle cx="22.2" cy="95.6" r="2.93"/><circle cx="31.4" cy="95.6" r="3.00"/><circle cx="40.6" cy="95.6" r="3.00"/><circle cx="49.8" cy="95.6" r="3.00"/><circle cx="59.0" cy="95.6" r="3.00"/><circle cx="68.2" cy="95.6" r="3.00"/><circle cx="77.4" cy="95.6" r="2.93"/><circle cx="86.6" cy="95.6" r="2.76"/><circle cx="17.6" cy="103.6" r="2.95"/><circle cx="26.8" cy="103.6" r="3.12"/><circle cx="36.0" cy="103.6" r="3.16"/><circle cx="45.2" cy="103.6" r="3.16"/><circle cx="54.4" cy="103.6" r="3.16"/><circle cx="63.6" cy="103.6" r="3.16"/><circle cx="72.8" cy="103.6" r="3.13"/><circle cx="82.0" cy="103.6" r="2.96"/><circle cx="22.2" cy="111.6" r="3.10"/><circle cx="31.4" cy="111.6" r="3.25"/><circle cx="40.6" cy="111.6" r="3.31"/><circle cx="49.8" cy="111.6" r="3.31"/><circle cx="59.0" cy="111.6" r="3.31"/><circle cx="68.2" cy="111.6" r="3.25"/><circle cx="77.4" cy="111.6" r="3.11"/><circle cx="26.8" cy="119.5" r="3.20"/><circle cx="36.0" cy="119.5" r="3.31"/><circle cx="45.2" cy="119.5" r="3.38"/><circle cx="54.4" cy="119.5" r="3.38"/><circle cx="63.6" cy="119.5" r="3.32"/><circle cx="72.8" cy="119.5" r="3.21"/><circle cx="40.6" cy="127.5" r="3.33"/><circle cx="49.8" cy="127.5" r="3.36"/><circle cx="59.0" cy="127.5" r="3.33"/></svg><span>calculadora de café</span></a>
+      <a class="brand" href="./" aria-label="Gota, calculadora de café, inicio"><svg class="brand-mark" viewBox="9 6 82 118" aria-hidden="true" fill="currentColor"><circle cx="50.00" cy="11.00" r="4.6"/><circle cx="55.18" cy="22.40" r="4.6"/><circle cx="44.82" cy="22.40" r="4.6"/><circle cx="62.21" cy="32.73" r="4.6"/><circle cx="37.79" cy="32.73" r="4.6"/><circle cx="69.51" cy="43.06" r="4.6"/><circle cx="30.49" cy="43.06" r="4.6"/><circle cx="76.23" cy="53.52" r="4.6"/><circle cx="23.77" cy="53.52" r="4.6"/><circle cx="81.96" cy="64.85" r="4.6"/><circle cx="18.04" cy="64.85" r="4.6"/><circle cx="85.50" cy="76.91" r="4.6"/><circle cx="14.50" cy="76.91" r="4.6"/><circle cx="85.46" cy="89.30" r="4.6"/><circle cx="14.54" cy="89.30" r="4.6"/><circle cx="81.20" cy="101.06" r="4.6"/><circle cx="18.80" cy="101.06" r="4.6"/><circle cx="73.16" cy="110.64" r="4.6"/><circle cx="26.84" cy="110.64" r="4.6"/><circle cx="62.36" cy="116.85" r="4.6"/><circle cx="37.64" cy="116.85" r="4.6"/><circle cx="50.00" cy="119.00" r="4.6"/><circle cx="50.00" cy="34.04" r="4.6"/><circle cx="56.19" cy="45.81" r="4.6"/><circle cx="43.81" cy="45.81" r="4.6"/><circle cx="63.97" cy="56.87" r="4.6"/><circle cx="36.03" cy="56.87" r="4.6"/><circle cx="70.75" cy="68.43" r="4.6"/><circle cx="29.25" cy="68.43" r="4.6"/><circle cx="74.42" cy="81.29" r="4.6"/><circle cx="25.58" cy="81.29" r="4.6"/><circle cx="71.81" cy="94.20" r="4.6"/><circle cx="28.19" cy="94.20" r="4.6"/><circle cx="62.77" cy="103.93" r="4.6"/><circle cx="37.23" cy="103.93" r="4.6"/><circle cx="50.00" cy="107.48" r="4.6"/><circle cx="50.00" cy="57.08" r="4.6"/><circle cx="56.37" cy="67.68" r="4.6"/><circle cx="43.63" cy="67.68" r="4.6"/><circle cx="62.26" cy="78.55" r="4.6"/><circle cx="37.74" cy="78.55" r="4.6"/><circle cx="60.62" cy="90.47" r="4.6"/><circle cx="39.38" cy="90.47" r="4.6"/><circle cx="50.00" cy="95.96" r="4.6"/><circle cx="50.00" cy="83.00" r="4.6"/></svg><span>gota</span></a>
       <h1>Calculadora de café</h1>
       <p class="muted" id="intro">Elige los gramos de café y el ratio con las reglas y la calculadora hace el resto. 1 g de agua ≈ 1 ml.</p>
     </div>
