@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oZCDfdLsv0x7kh1mUtCo5GHOzzkElkkpN7FjlPG/3xM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iePs0RKuX8Vq2iZlRrrMbhK4sFs1lBIhdA2BWwL6kWA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gota · Calculadora de café: V60, AeroPress y prensa francesa</title>
@@ -218,7 +218,7 @@ details.ap a{color:var(--ink)}
 .mbar+.tabs{margin-top:6px}
 button.lnk{padding:0 6px;background:transparent;box-shadow:none;border-radius:8px;font-weight:400;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .msel{margin-top:28px}
-.mopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.mopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 button.mopt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;height:auto;padding:20px;border-radius:28px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:400}
 button.mopt:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 .mopt svg{width:96px;height:96px;margin-bottom:6px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -235,6 +235,7 @@ button.mopt:hover{box-shadow:inset 0 0 0 2px var(--ink)}
 @media(max-width:640px){
   .tarjetas,.cols{grid-template-columns:minmax(0,1fr)}
   .mopts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mopt:last-child:nth-child(odd){grid-column:1/-1}
   .colR{order:1}.gcard{order:2}
   .hgrid{grid-template-columns:minmax(0,1fr)}
   .side{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -446,6 +447,7 @@ const HOT={
  chemex:{ratio:16,temp:94,grind:'Media-gruesa',time:'4:00–5:00',fin:300,sch:[[45,.5],[105,1]],tip:'Pon el lado de tres capas del filtro hacia el pico, para que no se aplaste y el aire pueda salir. En tandas grandes el tiempo sube y es normal que pase de 5 minutos.'},
  kalita:{ratio:16,temp:93,grind:'Media',time:'2:30–3:00',fin:180,pulse:1,sch:[[30,.4],[60,.6],[90,.8],[120,1]],tip:'Usa el filtro de su tamaño, 155 o 185: uno que no calza deja pasar agua por los bordes.',
   opts:{l:'Tamaño',v:[['155','155 · 1 taza'],['185','185 · 2–4 tazas']]}},
+  b75:{ratio:16,temp:93,grind:'Media',time:'2:15–2:45',fin:150,sch:[[45,.5],[75,1]],tip:'Drena rápido: controla el tiempo con la molienda. Si baja antes de 2:00, muele más fino. Funciona mejor con unos 15 g; con filtro 185 llega a unos 22 g.'},
  melitta:{ratio:16,temp:92,grind:'Media-fina',time:'2:45–3:15',fin:195,sch:[[30,.5],[75,1]],tip:'Usa filtros #2 o #4 según tu cono. Un solo vertido largo también funciona si te acomoda más.'}
 };
 function hv(m){
@@ -486,7 +488,7 @@ function cbBuild(conc){return(c,r)=>{
     reposo:pl.min+'–'+pl.max+' h',win:w,why,
     tips:['No pases de 24 horas: después aparecen sabores a madera y polvo.',S.cold.rest==='fridge'?'El refri da un sabor más limpio y es más seguro.':'El ambiente es más rápido y deja más cuerpo, pero refrigera apenas lo cueles.']};
 }}
-RECIPES.push(hotRec('orbase','origami','Receta base Origami'),hotRec('chbase','chemex','Receta base Chemex'),hotRec('kabase','kalita','Receta base Kalita Wave'),hotRec('mebase','melitta','Receta base Melitta'),
+RECIPES.push(hotRec('orbase','origami','Receta base Origami'),hotRec('chbase','chemex','Receta base Chemex'),hotRec('kabase','kalita','Receta base Kalita Wave'),hotRec('b7base','b75','Receta base Timemore B75'),hotRec('mebase','melitta','Receta base Melitta'),
  {id:'cbconc',m:'cold',name:'Cold brew concentrado',rec:()=>5,build:cbBuild(true)},{id:'cbready',m:'cold',name:'Cold brew listo para tomar',rec:()=>8,build:cbBuild(false)});
 const MOL={
  c2:{n:'C2 / C2S',g:'Timemore',c:[14,17,22,26]},
@@ -572,10 +574,10 @@ function advPlan(c,ov){
 }
 
 /* ---------- estado ---------- */
-const MET=['v60','aero','prensa','origami','chemex','kalita','melitta','cold'],MN={v60:'V60',aero:'AeroPress',prensa:'Prensa francesa',origami:'Origami',chemex:'Chemex',kalita:'Kalita Wave',melitta:'Melitta',cold:'Cold brew'},RMIN=3,rmin=()=>S.method==='cold'?3:S.method==='aero'?8:10;
+const MET=['v60','aero','prensa','origami','chemex','kalita','b75','melitta','cold'],MN={v60:'V60',aero:'AeroPress',prensa:'Prensa francesa',origami:'Origami',chemex:'Chemex',kalita:'Kalita Wave',b75:'Timemore B75',melitta:'Melitta',cold:'Cold brew'},RMIN=3,rmin=()=>S.method==='cold'?3:S.method==='aero'?8:10;
 const pour=m=>m==='v60'||!!HOT[m],cg=()=>S.method==='cold'?S.cafeC:S.cafe;
 const nowHM=()=>{const n=new Date(Math.round(Date.now()/300000)*300000);return String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')};
-const S={cafe:15,cafeC:60,tab:'simple',method:null,recipeBy:{v60:'pers',aero:'aebase',prensa:'pbase',origami:'orbase',chemex:'chbase',kalita:'kabase',melitta:'mebase',cold:'cbconc'},opt:{origami:'conico',kalita:'155'},cold:{rest:'fridge',dil:'w11',start:nowHM()},rx:{},advGrindBy:{v60:'auto',aero:'auto',prensa:'auto',origami:'auto',chemex:'auto',kalita:'auto',melitta:'auto',cold:'auto'},molino:'',adv:{a:['','','','','',''],step:0,done:false}};
+const S={cafe:15,cafeC:60,tab:'simple',method:null,recipeBy:{v60:'pers',aero:'aebase',prensa:'pbase',origami:'orbase',chemex:'chbase',kalita:'kabase',b75:'b7base',melitta:'mebase',cold:'cbconc'},opt:{origami:'conico',kalita:'155'},cold:{rest:'fridge',dil:'w11',start:nowHM()},rx:{},advGrindBy:{v60:'auto',aero:'auto',prensa:'auto',origami:'auto',chemex:'auto',kalita:'auto',b75:'auto',melitta:'auto',cold:'auto'},molino:'',adv:{a:['','','','','',''],step:0,done:false}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify({cafe:S.cafe,cc:S.cafeC,opt:S.opt,cold:{rest:S.cold.rest,dil:S.cold.dil},tab:S.tab,method:S.method,recipeBy:S.recipeBy,rx:S.rx,a:S.adv.a,done:S.adv.done,agb:S.advGrindBy,mol:S.molino}))}catch(e){}}
 function load(){try{
   const j=JSON.parse(localStorage.getItem(KEY));if(!j||typeof j!=='object')return;
@@ -823,6 +825,10 @@ const APR_NEW={
   ['¿Por qué perdona errores?','El fondo plano extrae parejo, así que un vertido torpe afecta menos que en un cono.'],
   ['¿Cómo vierto?','Vierte en pulsos cortos cada 30 s, sin apurarte, y deja que el nivel baje un poco entre cada uno.'],
   ['¿Qué filtro uso?','Usa el filtro de su tamaño, 155 o 185. Uno que no calza deja pasar agua por los bordes.']],
+  b75:[['Por qué el Timemore B75','Su fondo plano y abierto deja pasar el agua rápido y extrae parejo. Es liviano, económico y perdona errores.'],
+   ['¿Por qué drena tan rápido?','La base no es sólida: son 10 nervios que sostienen el filtro, y 20 ranuras en las paredes ayudan a que el agua baje.'],
+   ['¿Qué filtro uso?','Filtros wave, como los de Kalita. El 155 calza justo; el 185 es más alto y permite más café.'],
+   ['¿Cómo lo cuido?','Enjuágalo con agua caliente antes de preparar. No lo calientes con vapor, porque el plástico se puede dañar.']],
  melitta:[['Por qué la Melitta','El cono clásico de agujeros chicos frena el flujo y hace la preparación fácil y constante. Perfecto para partir sin complicarse.'],
   ['¿Por qué no muelo muy fino?','Sus agujeros chicos frenan el flujo, así que una molienda muy fina lo atasca y sobreextrae.'],
   ['¿Qué filtro compro?','Usa filtros #2 o #4 según tu cono.'],
@@ -983,6 +989,7 @@ const MINFO=[
  ['origami','Origami','Cono de 20 pliegues. Usa filtro cónico o wave.','Molienda media-fina · 2:30–3:00 min','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="sc v6" transform="translate(-5.8 -48.6) scale(.28)"><g transform="translate(0 0)"><path class="lq" d="M70 418H274L271 440Q267 470 238 470H105Q73 470 71 440Z"/><path d="M40 318H278"/><path d="M46 318Q62 322 64 336L42 440Q36 490 85 490H258Q306 490 300 440L278 336V318"/><path d="M278 332H312Q345 332 345 365V380Q345 415 305 435"/></g><path d="M70 200L160 364H185L275 200"/><path d="M70.0 200L80.2 184L90.5 200L100.8 184L111.0 200L121.2 184L131.5 200L141.8 184L152.0 200L162.2 184L172.5 200L182.8 184L193.0 200L203.2 184L213.5 200L223.8 184L234.0 200L244.2 184L254.5 200L264.8 184L275.0 200"/><path style="stroke-width:4.6" d="M90.5 202L163.0 360M111.0 202L165.4 360M131.5 202L167.8 360M152.0 202L170.1 360M172.5 202L172.5 360M193.0 202L174.9 360M213.5 202L177.2 360M234.0 202L179.6 360M254.5 202L182.0 360"/></g></svg>'],
  ['chemex','Chemex','Filtro grueso. Taza muy limpia, para compartir.','Molienda media-gruesa · 4–5 min','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="lq" d="M26.5 70Q23.5 86 34 86H62Q72.5 86 69.5 70Z"/><path d="M26 8H70"/><path d="M26 8L22.5 5.5"/><path d="M28 8L44 42Q31 56 25 74Q22 88 34 88H62Q74 88 71 74Q65 56 52 42L68 8"/><path d="M39 38H57L55 50H41Z"/><path d="M55 44Q62 44 63 50"/><circle class="dot" cx="63.5" cy="51.5" r="1.6"/><path class="th" d="M33 12L45 38M63 12L51 38"/></svg>'],
  ['kalita','Kalita Wave','Fondo plano. El más fácil de repetir.','Molienda media · 2:30–4 min','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="sc v6" transform="translate(-5.8 -48.6) scale(.28)"><path class="lq" d="M70 418H274L271 440Q267 470 238 470H105Q73 470 71 440Z"/><path d="M40 318H278"/><path d="M46 318Q62 322 64 336L42 440Q36 490 85 490H258Q306 490 300 440L278 336V318"/><path d="M278 332H312Q345 332 345 365V380Q345 415 305 435"/></g><path d="M10 14H68"/><path d="M13 14L27 38H51L65 14"/><path class="th" d="M15 18Q18 15 21 18T27 18T33 18T39 18T45 18T51 18T57 18T63 18"/><path d="M27 38H51"/><circle class="dot" cx="33" cy="35" r="1.1"/><circle class="dot" cx="39" cy="35" r="1.1"/><circle class="dot" cx="45" cy="35" r="1.1"/></svg>'],
+ ['b75','Timemore B75','Fondo plano y abierto. Rápido y parejo.','Molienda media · 2:15–2:45 min','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="sc v6" transform="translate(-5.8 -48.6) scale(.28)"><path class="lq" d="M70 418H274L271 440Q267 470 238 470H105Q73 470 71 440Z"/><path d="M40 318H278"/><path d="M46 318Q62 322 64 336L42 440Q36 490 85 490H258Q306 490 300 440L278 336V318"/><path d="M278 332H312Q345 332 345 365V380Q345 415 305 435"/></g><path d="M12 14H66"/><path d="M18 14L24 37H54L60 14"/><path class="nb" d="M25 18L28.5 33M32 18L33.8 33M39 18V33M46 18L44.2 33M53 18L49.5 33"/><path d="M21 38.5H57"/></svg>'],
  ['melitta','Melitta','Cono clásico de agujeros chicos. Fácil y constante.','Molienda media-fina · 2:45–3:15 min','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><g class="sc v6" transform="translate(-5.8 -48.6) scale(.28)"><path class="lq" d="M70 418H274L271 440Q267 470 238 470H105Q73 470 71 440Z"/><path d="M40 318H278"/><path d="M46 318Q62 322 64 336L42 440Q36 490 85 490H258Q306 490 300 440L278 336V318"/><path d="M278 332H312Q345 332 345 365V380Q345 415 305 435"/></g><path d="M13 10H65L51 38H27Z"/><path d="M62 16H71Q77 16 77 22V25Q77 31 71 31H55"/><path class="th" d="M20 14H58"/><circle class="dot" cx="39" cy="35" r="1.1"/></svg>'],
  ['cold','Cold brew','Infusión en frío por horas. Suave, dulce y poco ácida.','Molienda gruesa · 12–24 h','<svg viewBox="0 0 96 96" aria-hidden="true" focusable="false"><path class="lq" d="M28 36H68V78Q68 84 62 84H34Q28 84 28 78Z"/><rect x="30" y="10" width="36" height="9" rx="2.5"/><path d="M33 19V23M63 19V23"/><rect x="26" y="23" width="44" height="63" rx="8"/><path class="th" d="M28 36H68"/><path d="M83 8A7 7 0 1 0 89 19A5.5 5.5 0 1 1 83 8Z"/></svg>']
 ];
