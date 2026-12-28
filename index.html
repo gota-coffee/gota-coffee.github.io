@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iePs0RKuX8Vq2iZlRrrMbhK4sFs1lBIhdA2BWwL6kWA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iePs0RKuX8Vq2iZlRrrMbhK4sFs1lBIhdA2BWwL6kWA=' 'sha256-zJv6kVkwn1XuWYZX3ES2IDBSzMjUcq9o2YkMy9JFWRc='; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gota · Calculadora de café: V60, AeroPress y prensa francesa</title>
@@ -11,6 +11,10 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gota">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gota-coffee.github.io/">
 <meta property="og:title" content="Gota · Calculadora de café">
@@ -20,9 +24,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://gota-coffee.github.io/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;600&family=Inter+Tight:wght@300;400;500;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
 <style>
 /* VOICE: tranquila y de instrumento, como un panel de laboratorio de café con poco ruido y mucho aire.
    IDEA: reglas deslizantes para elegir café y ratio, un cielo granulado de atardecer con el resultado y un panel de datos.
@@ -1430,6 +1432,14 @@ ratioCard=crearTarjetaRegla({contenedor:$('#tarjetas'),etiqueta:'Ratio',etiqueta
   onRecomendado:()=>{if(!cur||!cur.tune)return;delete S.rx[rkey()];ratioCard.setValor(cur.rec,true);refresh()}});
 render();
 marcarTema();
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+      .catch(error => console.warn('Gota: no se pudo activar el modo offline.', error));
+  });
 }
 </script>
 </body>
