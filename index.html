@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iePs0RKuX8Vq2iZlRrrMbhK4sFs1lBIhdA2BWwL6kWA=' 'sha256-zJv6kVkwn1XuWYZX3ES2IDBSzMjUcq9o2YkMy9JFWRc='; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-anNJmq9B0QYJwFSOQdiGixvMDIvItg0HEWDW1624mA0=' 'sha256-zJv6kVkwn1XuWYZX3ES2IDBSzMjUcq9o2YkMy9JFWRc='; style-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gota · Calculadora de café: V60, AeroPress y prensa francesa</title>
@@ -271,8 +271,9 @@ button.mopt:hover{box-shadow:inset 0 0 0 2px var(--ink)}
     <p class="sm sub" id="h-sub"></p>
     <div class="hgrid">
       <div>
-        <p class="mono">Agua</p>
+        <p class="mono" id="h-lab">Agua</p>
         <p class="big"><span class="sr" id="h-sr"></span><span class="rueda" id="h-agua" aria-hidden="true"></span><span class="u"> ml</span></p>
+        <div id="h-hielo"></div>
       </div>
       <div class="side" id="h-side"></div>
     </div>
@@ -286,6 +287,7 @@ button.mopt:hover{box-shadow:inset 0 0 0 2px var(--ink)}
       <li><a href="https://www.slowpoursupply.co/blogs/brew-recipes/recipe-recap-carlos-medina-s-representing-chile-world-brewers-cup-champion-recipe">Slow Pour Supply: receta de Carlos Medina</a></li>
       <li><a href="https://honestcoffeeguide.com/brew-recipes/george-jinyang-peng-2025-wbc/">Honest Coffee Guide: receta de George Jinyang Peng</a></li>
       <li><a href="https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-uitimate-v60-technique">Hario USA: técnica de James Hoffmann</a></li>
+      <li><a href="https://unionroasted.com/blogs/latest/iced-coffee-filter">Union Roasted: café filtrado con hielo</a></li>
       <li><a href="https://www.th3rdwave.coffee/recipe/UHJvZHVjdFJlY2lwZTpralRJR3RVemk=/">Th3rdwave: receta AeroPress de James Hoffmann</a></li>
       <li><a href="https://worldaeropresschampionship.com/pages/1st-george-stanica-romania-2024">World AeroPress Championship: George Stanica 2024</a></li>
       <li><a href="https://worldaeropresschampionship.com/pages/1st-nemo-pop-australia-2025">World AeroPress Championship: Némo Pop 2025</a></li>
@@ -372,6 +374,7 @@ const SRC={
  med:['resumen de la receta en Slow Pour Supply','https://www.slowpoursupply.co/blogs/brew-recipes/recipe-recap-carlos-medina-s-representing-chile-world-brewers-cup-champion-recipe'],
  pen:['receta de George Jinyang Peng en Honest Coffee Guide','https://honestcoffeeguide.com/brew-recipes/george-jinyang-peng-2025-wbc/'],
  hof:['técnica Ultimate V60 en Hario USA','https://www.hario-usa.com/blogs/recipes-and-more-from-friends/james-hoffmann-uitimate-v60-technique'],
+ ice:['proporción 60/40 de agua y hielo en Union Roasted; tiempos adaptados por Gota','https://unionroasted.com/blogs/latest/iced-coffee-filter'],
  aehof:['receta de James Hoffmann en Th3rdwave','https://www.th3rdwave.coffee/recipe/UHJvZHVjdFJlY2lwZTpralRJR3RVemk=/'],
  aesta:['receta oficial en la World AeroPress Championship','https://worldaeropresschampionship.com/pages/1st-george-stanica-romania-2024'],
  aepop:['receta oficial en la World AeroPress Championship','https://worldaeropresschampionship.com/pages/1st-nemo-pop-australia-2025'],
@@ -413,6 +416,11 @@ const RECIPES=[
    return{agua,ratio:rt(r),temp:96,tempNote:'Lo más caliente posible en tuestes claros',grind:'Media-fina',
      steps:steps([b,a60-b,agua-a60],[0,45,75],['Bloom','Vertido 1','Vertido 2'],['Con un giro suave, espera 45 s','Hasta el 60% del total','Hasta el 100%; giro suave']),fin:210,
      tips:['60 g de café por litro de agua.'],src:SRC.hof}}},
+ {id:'v60ice',m:'v60',name:'V60 con hielo · Estilo japonés',sub:'Preparas caliente y cae directo sobre el hielo.',rec:()=>15,build(c,r){
+   const total=Math.round(c*r),hielo=Math.round(total*.4),agua=total-hielo,b=bloomOf(c),v1=clamp(Math.round((b+(agua-b)/2)/5)*5,b+1,agua-1);
+   return{agua,hielo,aguaLab:'Agua caliente',aguaSub:'Caliente, del hervidor',ratio:rt(r),temp:95,grind:'Media-fina',
+     steps:steps([b,v1-b,agua-v1],[0,45,75],['Bloom','Vertido 1','Vertido 2'],['Espera 45 s']),fin:150,extra:[['Hielo',hielo+' g','En el servidor, antes de empezar']],
+     tips:['Pon el hielo en el servidor antes de verter y no lo cuentes en la balanza.','El ratio suma agua y hielo: 60 % agua caliente y 40 % hielo.','Muele un poco más fino que en tu V60 normal.','Al final, revuelve hasta derretir el hielo y sirve sobre hielo nuevo.'],src:SRC.ice}}},
  {id:'aebase',m:'aero',name:'Receta base AeroPress',sub:'Infusión de 2:30 y presión lenta, con tu ratio y tus gramos.',rec:()=>15,build(c,r){
    const agua=Math.round(c*r);
    return{agua,ratio:rt(r),temp:93,grind:'Media-fina',steps:aeSt(agua),fin:180,inf:150,tips:[]}}},
@@ -640,7 +648,7 @@ function retiroHTML(w){
 }
 function parts(p,title,sub){
   const n=p.steps.length;
-  const cells=[cell('Café',fmt1(p.cafe)+' g'),cell('Agua',p.agua+' g',null,p.aguaSub||p.agua+' ml')];
+  const cells=[cell('Café',fmt1(p.cafe)+' g'),cell(p.aguaLab||'Agua',p.agua+' g',null,p.aguaSub||p.agua+' ml')];
   if(p.temp)cells.push(cell('Temperatura',p.temp+' °C','<span class="gauge" aria-hidden="true"><i style="top:'+((1-(clamp(p.temp,85,99)-85)/14)*100).toFixed(1)+'%"></i></span>'));
   cells.push(cell('Ratio',p.ratio));
   if(p.extra)p.extra.forEach(e=>cells.push(cell(e[0],e[1],null,e[2])));
@@ -653,7 +661,7 @@ function parts(p,title,sub){
   if(p.reposo)side.push('<div><p class="mono">Café</p><p class="big m">'+fmt1(p.cafe)+'<span class="u"> g</span></p></div>','<div><p class="mono">Reposo</p><p class="big m">'+p.reposo+'</p></div>');
   if(!side.length)side.push('<div><p class="mono">Café</p><p class="big m">'+fmt1(p.cafe)+'<span class="u"> g</span></p></div>','<div><p class="mono">Ratio</p><p class="big m">'+p.ratio+'</p></div>');
   const timer=p.win?retiroHTML(p.win):p.fin!=null?'<div class="timer" id="timer"><div class="thead"><p class="mono">Temporizador</p><p class="tpill" id="tpill"></p></div><div class="trow"><p class="clock" id="clock">0:00</p><p class="clock pc" id="tpct">0%</p></div><div class="bar" id="tbarw" role="progressbar" aria-label="Avance de la receta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="tbar"></span></div><div class="say"><p class="now" id="now"></p><p class="sm muted" id="nxt"></p></div><div class="btns"><button type="button" class="pri" id="tgo" data-act="tgo">Iniciar</button><button type="button" data-act="trs">Reiniciar</button></div></div>':'';
-  return{hero:{title,sub,agua:p.agua,side:side.join('')},data:cells.join(''),
+  return{hero:{title,sub,agua:p.agua,hielo:p.hielo,side:side.join('')},data:cells.join(''),
     detail:timer+(p.gtxt?'<div class="gbox"><p class="mono lbl">Tu molienda</p><p class="sm">'+p.gtxt+'</p></div>':'')+'<p class="mono lbl">'+(pour(S.method)?'Vertidos':'Pasos')+'</p>'+pours(p)+(p.recos?'<p class="mono lbl">Recomendaciones</p><ul class="tips recos">'+p.recos.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'')+(p.tips.length?'<ul class="tips">'+p.tips.map(t=>'<li>'+t+'</li>').join('')+'</ul>':'')+
       (p.src?'<p class="sm muted" style="margin-top:12px">Fuente: <a href="'+p.src[1]+'">'+p.src[0]+'</a>.</p>':''),
     taza:tazaHTML(p),
@@ -846,7 +854,7 @@ const APR_COLD=[
  ['No pases de 24 horas','Después de ese tiempo aparecen sabores a madera y polvo que tapan lo rico del café.']
 ];
 function aprendeHTML(){
-  const L=S.method==='cold'?APR_COLD:[...(pour(S.method)?APRENDE_V60_BLOOM:[]),...APRENDE,...(APR_CAMP[S.method]?[APR_CAMP[S.method]]:APR_NEW[S.method])];
+  const L=S.method==='cold'?APR_COLD:[...(pour(S.method)?APRENDE_V60_BLOOM:[]),...APRENDE.filter(a=>!(a[0]==='Enfriar la taza'&&S.tab==='inter'&&curRid()==='v60ice')),...(APR_CAMP[S.method]?[APR_CAMP[S.method]]:APR_NEW[S.method])];
   return '<p class="mono lbl">Aprende</p>'+L.map((a,i)=>'<details class="ap"'+(i===0?' open':'')+'><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>').join('');
 }
 
@@ -975,7 +983,10 @@ function nextQ(){
 }
 function fillHero(h,saltar){
   $('#h-title').textContent=h.title;$('#h-sub').textContent=h.sub||'';$('#h-side').innerHTML=h.side;
-  $('#h-sr').textContent=h.agua+' ml de agua';
+  const ice=h.hielo!=null;
+  $('#h-lab').textContent=ice?'Agua caliente':'Agua';
+  $('#h-hielo').innerHTML=ice?'<p class="mono" style="margin-top:16px">Hielo</p><p class="big m">'+h.hielo+'<span class="u"> g</span></p>':'';
+  $('#h-sr').textContent=h.agua+' ml de agua'+(ice?' caliente':'');
   if(saltar)heroNum.saltar(h.agua);else heroNum.set(h.agua);
 }
 function syncCards(){
