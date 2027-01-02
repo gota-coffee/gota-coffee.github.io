@@ -33,10 +33,21 @@ with tempfile.TemporaryDirectory() as temp:
             html = site / "index.html"
             html.write_text(html.read_text().replace("</head>", '<meta name="test-release" content="v2"></head>'))
             subprocess.run([sys.executable, str(site / "scripts/update_pwa.py")], check=True)
+            expect(page.locator("#aviso-version")).to_be_hidden()
             page.evaluate("async () => (await navigator.serviceWorker.getRegistration()).update()")
             page.wait_for_function("async () => !!(await navigator.serviceWorker.getRegistration()).waiting")
+            page.locator("#b-saltar").click()
+            expect(page.locator("#b-actualizar")).to_be_visible()
             page.reload()
             expect(page.locator('meta[name="test-release"]')).to_have_count(0)
+            expect(page.locator("#b-actualizar")).to_be_visible()
+            for w, h in ((320, 568), (390, 844), (667, 375), (844, 390), (820, 1180), (1180, 820)):
+                page.set_viewport_size({"width": w, "height": h})
+                cajas = [page.locator(x).bounding_box() for x in (".home h1", "#aviso-version", "#b-preparar", "#tabbar")]
+                assert all(c["x"] >= 0 and c["y"] >= 0 and c["x"] + c["width"] <= w and c["y"] + c["height"] <= h for c in cajas), (w, h, cajas)
+                for i, a in enumerate(cajas):
+                    for b in cajas[i + 1:]:
+                        assert min(a["x"] + a["width"], b["x"] + b["width"]) - max(a["x"], b["x"]) <= 1 or min(a["y"] + a["height"], b["y"] + b["height"]) - max(a["y"], b["y"]) <= 1, (w, h, a, b)
             assert old_cache in page.evaluate("caches.keys()")
             page.close()
             # Use a page outside the worker scope to observe activation without
@@ -47,4 +58,17 @@ with tempfile.TemporaryDirectory() as temp:
             observer.goto(url)
             expect(observer.locator('meta[name="test-release"]')).to_have_attribute("content", "v2")
             print("Actualización: versión anterior intacta mientras estaba abierta; nueva versión activa offline tras cerrar.")
+
+            # Con la app abierta: «Actualizar» cambia la versión y conserva lo guardado.
+            context.set_offline(False)
+            page = observer; page.evaluate("localStorage.setItem('gota-prueba', 'sigue')")
+            html.write_text(html.read_text().replace('content="v2"', 'content="v3"'))
+            subprocess.run([sys.executable, str(site / "scripts/update_pwa.py")], check=True)
+            page.reload()
+            expect(page.locator('meta[name="test-release"]')).to_have_attribute("content", "v2")
+            page.locator("#b-actualizar").click()
+            expect(page.locator('meta[name="test-release"]')).to_have_attribute("content", "v3")
+            expect(page.locator("#aviso-version")).to_be_hidden()
+            assert page.evaluate("localStorage.getItem('gota-prueba')") == "sigue"
+            print("Aviso de versión nueva: aparece en Inicio, actualiza al tocar y conserva los datos.")
             browser.close()
